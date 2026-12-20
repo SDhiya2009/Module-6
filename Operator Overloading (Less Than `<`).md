@@ -25,7 +25,32 @@ To write a Python program that demonstrates **operator overloading** by overload
 ---
 
 ## 💻 Program
+```
+class Box:
+    def __init__(self, volume):
+        self.volume = volume
 
+    def __lt__(self, other):
+        if isinstance(other, Box):
+            return self.volume < other.volume
+        return NotImplemented
+
+
+if __name__ == "__main__":
+    box1 = Box(25)
+    box2 = Box(40)
+
+    print(f"Box 1 volume: {box1.volume}")
+    print(f"Box 2 volume: {box2.volume}")
+    print(f"Is box1 < box2? {box1 < box2}")
+    print(f"Is box2 < box1? {box2 < box1}")
+```
 ## Output
-
+```
+Box 1 volume: 25
+Box 2 volume: 40
+Is box1 < box2? True
+Is box2 < box1? False
+```
 ## Result
+Operator overloading was demonstrated in Python by defining __lt__ in the Box class to compare objects using the less-than operator.
